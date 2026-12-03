@@ -95,10 +95,10 @@ export function TrustSignals() {
           <Reveal className="relative aspect-[4/3] rounded-2xl overflow-hidden order-2 lg:order-1">
             <Image
               src={resizeImage(
-                'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?fit=crop',
+                'https://images.unsplash.com/photo-1730130596425-197566414dc4?fit=crop',
                 900
               )}
-              alt="A well-maintained managed property with private garden and pool"
+              alt="A family sitting together at home in front of a carved wooden wall"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"

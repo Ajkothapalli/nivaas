@@ -100,8 +100,8 @@ export default async function OwnersPage() {
       <Section id="register" className="relative overflow-hidden pt-14 pb-16 md:pt-16 md:pb-20">
         <div className="absolute inset-0 z-0">
           <Image
-            src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1920&q=80&fit=crop"
-            alt="Modern managed property with a private pool and garden"
+            src="https://images.unsplash.com/photo-1745429523617-0d837856ca35?w=1920&q=80&fit=crop"
+            alt="Modern furnished living room in a neutral colour scheme"
             fill
             priority
             sizes="100vw"

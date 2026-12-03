@@ -47,8 +47,8 @@ export default async function HomePage() {
         subheading="Browse verified, furnished rentals in Gachibowli, Madhapur, HITEC City, and more. No brokerage. One number for everything."
         primaryCta={{ label: 'Browse Homes', href: '/homes' }}
         secondaryCta={{ label: 'List Your Property', href: '/owners' }}
-        imageSrc="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=80&fit=crop"
-        imageAlt="Well-furnished living room in a Hyderabad apartment managed by Estate360"
+        imageSrc="https://images.unsplash.com/photo-1787390629829-abb32b3025c5?w=1920&q=80&fit=crop"
+        imageAlt="Warmly lit furnished living room with sofas, lamps and fresh flowers"
         videoSrc="/Images/download.mp4"
         tags={[
           { label: '1 BHK', href: '/homes?bhk=1' },

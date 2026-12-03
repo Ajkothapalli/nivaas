@@ -30,11 +30,11 @@ const SERVICES = [
     slug: 'electrical',
     title: 'Electrical',
     photo: resizeImage(
-      'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?fit=crop',
+      'https://images.unsplash.com/photo-1758101755915-462eddc23f57?fit=crop',
       900
     ),
     icon: '/Images/icons/electrical-3d.png',
-    alt: 'Electrician in a hard hat working on a wall-mounted electrical panel',
+    alt: 'Electrician in insulated gloves testing a switchboard panel',
     iconAlt: '3D icon of an electric plug',
     description:
       'Wiring, switchboards, fittings, and appliance connections, handled safely by licensed electricians.',

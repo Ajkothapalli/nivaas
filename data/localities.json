@@ -9,7 +9,7 @@
     "it_parks": ["DLF Cyber City", "Mindspace Gachibowli", "IIIT Hyderabad", "ISB Hyderabad"],
     "landmarks": ["Inorbit Mall", "University of Hyderabad", "Shilparamam", "ORR Junction"],
     "transit": ["Metro: Raidurg (3 km)", "TSRTC Hub: Gachibowli X Roads"],
-    "image": "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80&fit=crop"
+    "image": "https://images.unsplash.com/photo-1752074177162-0560205be28a?w=800&q=80&fit=crop"
   },
   {
     "slug": "madhapur",
@@ -21,7 +21,7 @@
     "it_parks": ["Cyber Towers", "Cyber Pearl", "Raheja Commerzone"],
     "landmarks": ["Jubilee Hills (adjacent)", "PVR Cinemas", "Forum Sujana Mall"],
     "transit": ["Metro: Madhapur (walking distance)", "TSRTC: Cyber Towers Bus Stop"],
-    "image": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80&fit=crop"
+    "image": "https://images.unsplash.com/photo-1735768774989-72420e9a84ce?w=800&q=80&fit=crop"
   },
   {
     "slug": "kondapur",
@@ -33,7 +33,7 @@
     "it_parks": ["HITEC City (adjacent)", "Lanco Hills", "Aparna Cyber Life"],
     "landmarks": ["Botanical Gardens", "Kothaguda X Roads", "Apollo Pharmacy Hub"],
     "transit": ["Metro: Kothaguda (2 km)", "TSRTC: Kondapur X Roads"],
-    "image": "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&q=80&fit=crop"
+    "image": "https://images.unsplash.com/photo-1696488331221-1e08719a3a6c?w=800&q=80&fit=crop"
   },
   {
     "slug": "hitec-city",
@@ -48,7 +48,7 @@
       "Metro: HITEC City Station (walking distance)",
       "TSRTC express routes to Secunderabad"
     ],
-    "image": "https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=80&fit=crop"
+    "image": "https://images.unsplash.com/photo-1730315661998-dadff57d7f8c?w=800&q=80&fit=crop"
   },
   {
     "slug": "financial-district",
@@ -65,7 +65,7 @@
     ],
     "landmarks": ["Nanakramguda Lake", "Sarath City Capital Mall", "ORR Exit 14"],
     "transit": ["TSRTC: Financial District Bus Stop", "Cab aggregators highly accessible"],
-    "image": "https://images.unsplash.com/photo-1464082354059-27db6ce50048?w=800&q=80&fit=crop"
+    "image": "https://images.unsplash.com/photo-1670962198372-f36e129fa675?w=800&q=80&fit=crop"
   },
   {
     "slug": "kokapet",
@@ -77,7 +77,7 @@
     "it_parks": ["Kokapet Business Park", "Incor One City", "Prestige High Fields (adjacent)"],
     "landmarks": ["ORR Exit 13", "Tellapur Temple", "Narsingi Junction (3 km)"],
     "transit": ["TSRTC: Kokapet X Roads", "ORR direct to airport (25 min)"],
-    "image": "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80&fit=crop"
+    "image": "https://images.unsplash.com/photo-1689574666875-6c591bca0b32?w=800&q=80&fit=crop"
   },
   {
     "slug": "narsingi",
@@ -89,6 +89,6 @@
     "it_parks": ["Financial District (12 km)", "Kokapet Business Hub (8 km)"],
     "landmarks": ["Osman Sagar Reservoir", "DPS Narsingi", "ISB Hyderabad (15 km)"],
     "transit": ["TSRTC: Narsingi X Roads", "ORR access via Kokapet"],
-    "image": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&q=80&fit=crop"
+    "image": "https://images.unsplash.com/photo-1601619933635-023753974a65?w=800&q=80&fit=crop"
   }
 ]

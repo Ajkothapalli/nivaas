@@ -46,3 +46,40 @@ export type PropertyStatus = z.infer<typeof PropertyStatusEnum>
 export type Locality = z.infer<typeof LocalityEnum>
 export type PropertyType = z.infer<typeof PropertyTypeEnum>
 export type ListingType = z.infer<typeof ListingTypeEnum>
+
+// What the admin form submits. Drafts can be saved half-finished; anything the
+// public can see must meet the full PropertySchema rules.
+export const AdminPropertyInputSchema = PropertySchema.omit({ id: true, lat: true, lng: true })
+  .extend({
+    id: z.string().uuid().optional(),
+    lat: z.number().nullable(),
+    lng: z.number().nullable(),
+    description: z.string().max(800),
+    amenities: z.array(z.string()),
+    images: z.array(z.string().url()).max(10),
+  })
+  .superRefine((p, ctx) => {
+    if (p.status === 'draft') return
+    if (p.description.length < 80)
+      ctx.addIssue({
+        code: 'custom',
+        path: ['description'],
+        message: 'At least 80 characters to publish',
+      })
+    if (p.images.length < 4)
+      ctx.addIssue({
+        code: 'custom',
+        path: ['images'],
+        message: 'Add at least 4 photos to publish',
+      })
+    if (p.amenities.length < 1)
+      ctx.addIssue({
+        code: 'custom',
+        path: ['amenities'],
+        message: 'Add at least one amenity to publish',
+      })
+    if (p.lat === null || p.lng === null)
+      ctx.addIssue({ code: 'custom', path: ['lat'], message: 'Add map coordinates to publish' })
+  })
+
+export type AdminPropertyInput = z.infer<typeof AdminPropertyInputSchema>

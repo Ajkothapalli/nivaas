@@ -41,3 +41,6 @@ skills-lock.json
 gh.zip
 gh_2.48.0_macOS_arm64/
 
+
+# Supabase CLI local state
+supabase/.temp/

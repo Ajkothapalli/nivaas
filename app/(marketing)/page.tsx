@@ -49,7 +49,8 @@ export default async function HomePage() {
         secondaryCta={{ label: 'List Your Property', href: '/owners' }}
         imageSrc="https://images.unsplash.com/photo-1787390629829-abb32b3025c5?w=1920&q=80&fit=crop"
         imageAlt="Warmly lit furnished living room with sofas, lamps and fresh flowers"
-        videoSrc="/Images/download.mp4"
+        videoSrc="/Images/hero-hyderabad.mp4"
+        videoPoster="/Images/hero-hyderabad-poster.jpg"
         tags={[
           { label: '1 BHK', href: '/homes?bhk=1' },
           { label: '2 BHK', href: '/homes?bhk=2' },

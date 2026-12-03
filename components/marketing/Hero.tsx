@@ -12,6 +12,7 @@ interface HeroProps {
   imageSrc: string
   imageAlt: string
   videoSrc?: string
+  videoPoster?: string
   tags?: { label: string; href: string }[]
   search?: React.ReactNode
 }
@@ -24,6 +25,7 @@ export function Hero({
   imageSrc,
   imageAlt,
   videoSrc,
+  videoPoster,
   tags,
   search,
 }: HeroProps) {
@@ -39,7 +41,7 @@ export function Hero({
           <video
             className="absolute inset-0 w-full h-full object-cover motion-reduce:hidden"
             src={videoSrc}
-            poster={imageSrc}
+            poster={videoPoster ?? imageSrc}
             autoPlay
             muted
             loop

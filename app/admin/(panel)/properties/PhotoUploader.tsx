@@ -8,25 +8,61 @@ const MAX_PHOTOS = 10
 const MAX_EDGE = 1600
 const TARGET_BYTES = 200 * 1024
 
+function describeError(e: unknown): string {
+  if (e && typeof e === 'object' && 'message' in e && typeof e.message === 'string' && e.message)
+    return e.message
+  return typeof e === 'string' ? e : 'unknown error'
+}
+
+// An <img> is used rather than createImageBitmap: iOS Safari applies the photo's
+// EXIF rotation this way and copes better with large camera files.
+function loadImage(file: File): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file)
+    const img = new window.Image()
+    img.onload = () => {
+      URL.revokeObjectURL(url)
+      resolve(img)
+    }
+    img.onerror = () => {
+      URL.revokeObjectURL(url)
+      reject(new Error('this photo format can’t be read. Try a JPEG or PNG'))
+    }
+    img.src = url
+  })
+}
+
+function encode(canvas: HTMLCanvasElement, type: string, quality: number) {
+  return new Promise<Blob | null>((r) => canvas.toBlob(r, type, quality))
+}
+
 // Phone photos are often 3–8 MB; the site's budget is 200 KB per image, so
 // shrink and re-encode in the browser before anything is uploaded.
-async function toWebp(file: File): Promise<Blob> {
-  const bitmap = await createImageBitmap(file)
-  const scale = Math.min(1, MAX_EDGE / Math.max(bitmap.width, bitmap.height))
+// Safari can't encode WebP (it quietly returns a PNG), so JPEG is the fallback.
+async function compress(file: File): Promise<Blob> {
+  const img = await loadImage(file)
+  const scale = Math.min(1, MAX_EDGE / Math.max(img.naturalWidth, img.naturalHeight))
   const canvas = document.createElement('canvas')
-  canvas.width = Math.round(bitmap.width * scale)
-  canvas.height = Math.round(bitmap.height * scale)
-  canvas.getContext('2d')!.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
-  bitmap.close()
+  canvas.width = Math.round(img.naturalWidth * scale)
+  canvas.height = Math.round(img.naturalHeight * scale)
+  const ctx = canvas.getContext('2d')
+  if (!ctx) throw new Error('this browser couldn’t process the photo')
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+
+  const probe = await encode(canvas, 'image/webp', 0.82)
+  const type = probe?.type === 'image/webp' ? 'image/webp' : 'image/jpeg'
 
   let quality = 0.82
-  let blob: Blob | null = null
+  let blob: Blob | null = type === 'image/webp' ? probe : null
   while (quality >= 0.4) {
-    blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/webp', quality))
+    blob ??= await encode(canvas, type, quality)
     if (blob && blob.size <= TARGET_BYTES) break
+    blob = null
     quality -= 0.08
   }
-  if (!blob) throw new Error('This browser could not convert the photo')
+  // Lowest quality still above target: keep it rather than fail; the bucket allows 2 MB.
+  blob ??= await encode(canvas, type, 0.4)
+  if (!blob) throw new Error('this browser couldn’t convert the photo')
   return blob
 }
 
@@ -54,17 +90,16 @@ export function PhotoUploader({ folder, value, onChange, error }: Props) {
     const urls: string[] = []
     for (const file of picked) {
       try {
-        const blob = await toWebp(file)
-        const path = `${folder}/${crypto.randomUUID()}.webp`
+        const blob = await compress(file)
+        const ext = blob.type === 'image/webp' ? 'webp' : 'jpg'
+        const path = `${folder}/${crypto.randomUUID()}.${ext}`
         const { error: upErr } = await supabase.storage
           .from('property-images')
-          .upload(path, blob, { contentType: 'image/webp', cacheControl: '31536000' })
+          .upload(path, blob, { contentType: blob.type, cacheControl: '31536000' })
         if (upErr) throw upErr
         urls.push(supabase.storage.from('property-images').getPublicUrl(path).data.publicUrl)
       } catch (e) {
-        setUploadError(
-          `Couldn’t upload ${file.name}: ${e instanceof Error ? e.message : 'unknown error'}`
-        )
+        setUploadError(`Couldn’t upload ${file.name}: ${describeError(e)}`)
       }
       setUploading((n) => n - 1)
     }

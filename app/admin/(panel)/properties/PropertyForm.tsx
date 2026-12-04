@@ -50,6 +50,22 @@ const STATUSES = [
   { value: 'rented', label: 'Rented — hidden from the site' },
 ] as const
 
+const FIELD_LABELS: Record<string, string> = {
+  title: 'Title',
+  slug: 'Page URL',
+  locality: 'Locality',
+  address_line: 'Address',
+  lat: 'Map coordinates',
+  bhk: 'Bedrooms',
+  area_sqft: 'Area',
+  rent_monthly: 'Rent',
+  deposit: 'Deposit',
+  available_from: 'Available from',
+  description: 'Description',
+  amenities: 'Amenities',
+  images: 'Photos',
+}
+
 function slugify(s: string) {
   return s
     .toLowerCase()
@@ -121,8 +137,16 @@ export function PropertyForm({ initial }: { initial?: AdminPropertyInput }) {
     startTransition(async () => {
       const res = await saveProperty(payload)
       if (!res.ok) {
-        setErrors(res.fieldErrors ?? {})
-        setMessage({ kind: 'error', text: res.error })
+        const fieldErrors = { ...res.fieldErrors }
+        // Both coordinates share one input, which shows errors under `lat`.
+        if (fieldErrors.lng) fieldErrors.lat ??= fieldErrors.lng
+        delete fieldErrors.lng
+        setErrors(fieldErrors)
+        const names = Object.keys(fieldErrors).map((k) => FIELD_LABELS[k] ?? k)
+        setMessage({
+          kind: 'error',
+          text: names.length ? `Check: ${names.join(', ')}.` : res.error,
+        })
         return
       }
       setErrors({})
